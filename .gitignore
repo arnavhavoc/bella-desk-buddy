@@ -1,0 +1,30 @@
+# Gradle / Android Studio
+*.iml
+.gradle/
+.kotlin/
+.idea/
+.DS_Store
+build/
+/captures
+.externalNativeBuild
+.cxx
+
+# Secrets & local config (NEVER commit)
+local.properties
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.pem
+*.crt
+*.key
+keystore.properties
+
+# Python / PC agent
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+*.egg-info/
