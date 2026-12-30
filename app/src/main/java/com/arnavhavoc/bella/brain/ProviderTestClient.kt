@@ -103,7 +103,7 @@ class OkHttpProviderTester(
             }
         }
 
-    private inline fun executeAndMeasure(
+    private fun executeAndMeasure(
         provider: String,
         stage: String,
         model: String,

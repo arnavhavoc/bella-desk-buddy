@@ -45,6 +45,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.arnavhavoc.bella.character.CharacterExpression
 import com.arnavhavoc.bella.core.BellaConfig
+import java.util.Locale
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -228,7 +229,10 @@ fun SettingsScreen(
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
-            Text("Wake sensitivity: ${"%.2f".format(wakeSensitivity)}", color = Color.White)
+            Text(
+                text = "Wake sensitivity: ${String.format(Locale.US, "%.2f", wakeSensitivity)}",
+                color = Color.White
+            )
             Slider(
                 value = wakeSensitivity,
                 onValueChange = { wakeSensitivity = it },
@@ -268,7 +272,7 @@ fun SettingsScreen(
                 )
             }
             Text(
-                text = "Thermal: ${"%.1f".format(uiState.thermal.batteryCelsius)}°C" +
+                text = "Thermal: ${String.format(Locale.US, "%.1f", uiState.thermal.batteryCelsius)}°C" +
                     (if (uiState.thermal.charging) " · Charging" else "") +
                     (if (uiState.thermal.isHot) " · HOT" else if (uiState.thermal.isWarm) " · Warm" else " · Normal"),
                 color = Color(0xFFB0BEC5),

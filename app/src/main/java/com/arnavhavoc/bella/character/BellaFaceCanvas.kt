@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
 import com.arnavhavoc.bella.core.BellaConfig
 import kotlin.math.PI
 import kotlin.math.cos
@@ -167,9 +168,9 @@ fun BellaFaceCanvas(
 
     val density = LocalDensity.current
     val (shiftXDp, shiftYDp) = CharacterPhysics.computeBurnInShiftDp(timeSec, burnInShiftEnabled)
-    val shiftXPx = with(density) { shiftXDp.toDp().toPx() }
-    val shiftYPx = with(density) { shiftYDp.toDp().toPx() }
-    val punchMarginPx = with(density) { BellaConfig.PUNCH_HOLE_SAFE_MARGIN_DP.toDp().toPx() }
+    val shiftXPx = with(density) { shiftXDp.dp.toPx() }
+    val shiftYPx = with(density) { shiftYDp.dp.toPx() }
+    val punchMarginPx = with(density) { BellaConfig.PUNCH_HOLE_SAFE_MARGIN_DP.dp.toPx() }
 
     Box(
         modifier = modifier
