@@ -47,14 +47,14 @@ interface SettingsStore {
     val settings: Flow<BellaSettings>
     suspend fun saveGeminiKey(rawKey: String)
     suspend fun saveGroqKey(rawKey: String)
-    override suspend fun updateModels(
+    suspend fun updateModels(
         liveModel: String,
         liveFallbackModel: String,
         reasoningModel: String,
         groqSttModel: String,
         groqLlmModel: String
     )
-    override suspend fun updateVoiceAndWake(
+    suspend fun updateVoiceAndWake(
         voiceName: String,
         voiceAccent: String,
         wakePhrase: String,
