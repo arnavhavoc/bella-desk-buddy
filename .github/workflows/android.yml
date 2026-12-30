@@ -37,10 +37,10 @@ jobs:
       - name: Unit tests and universal debug APK
         run: |
           chmod +x gradlew
-          ./gradlew testDebugUnitTest assembleDebug --stacktrace
+          ./gradlew testDebugUnitTest assembleDebug --stacktrace --console=plain
 
       - name: Android Lint
-        run: ./gradlew lintDebug --stacktrace
+        run: ./gradlew lintDebug --stacktrace --console=plain
 
       - name: Upload test and lint reports
         if: always()
